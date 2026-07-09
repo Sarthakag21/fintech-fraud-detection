@@ -1,6 +1,6 @@
 from azure.storage.filedatalake import DataLakeServiceClient
-import os
 from config import EVENT_HUB_CONN_STR, EVENT_HUB_NAME
+import os
 
 # ======================================================
 # Azure Storage Configuration
@@ -8,9 +8,7 @@ from config import EVENT_HUB_CONN_STR, EVENT_HUB_NAME
 
 ACCOUNT_NAME = EVENT_HUB_NAME
 ACCOUNT_KEY = EVENT_HUB_CONN_STR
-
 FILE_SYSTEM = "dashboard"
-
 DIRECTORY = "gold_latest"
 
 LOCAL_FILE = os.path.join(
@@ -30,7 +28,6 @@ service_client = DataLakeServiceClient(
 )
 
 filesystem_client = service_client.get_file_system_client(FILE_SYSTEM)
-
 directory_client = filesystem_client.get_directory_client(DIRECTORY)
 
 # ======================================================
@@ -38,20 +35,15 @@ directory_client = filesystem_client.get_directory_client(DIRECTORY)
 # ======================================================
 
 paths = directory_client.get_paths()
-
 csv_file = None
 
 for path in paths:
-
     filename = os.path.basename(path.name)
-
     if filename.startswith("part-") and filename.endswith(".csv"):
-
         csv_file = filename
         break
 
 if csv_file is None:
-
     raise Exception("No CSV file found inside gold_latest folder.")
 
 print(f"Found file : {csv_file}")
@@ -65,11 +57,9 @@ file_client = filesystem_client.get_file_client(
 )
 
 download = file_client.download_file()
-
 os.makedirs(os.path.dirname(LOCAL_FILE), exist_ok=True)
 
 with open(LOCAL_FILE, "wb") as f:
-
     f.write(download.readall())
 
 print(f"Downloaded successfully -> {LOCAL_FILE}")

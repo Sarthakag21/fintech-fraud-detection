@@ -22,111 +22,86 @@ def render_alerts(df):
     st.markdown("## 🚨 Fraud Incident Center")
     st.caption("Highest Priority Fraud Incident Identified by Real-Time Risk Engine")
 
-    # col1, col2 = st.columns([2, 1])
+    st.markdown(
+        f"""
+            <div style="
+            background:#3b0d16;
+            border-left:6px solid #ef4444;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0px 4px 20px rgba(239,68,68,.25);
+            ">
 
-    # with col1:
+            <h3 style="color:#ff6b6b;margin-bottom:15px;">
+            🚨 HIGH RISK INCIDENT
+            </h3>
 
-    st.markdown(f"""
-<div style="
-background:#3b0d16;
-border-left:6px solid #ef4444;
-padding:25px;
-border-radius:15px;
-box-shadow:0px 4px 20px rgba(239,68,68,.25);
-">
+            <table style="width:100%;font-size:17px;">
 
-<h3 style="color:#ff6b6b;margin-bottom:15px;">
-🚨 HIGH RISK INCIDENT
-</h3>
+            <tr>
+            <td><b>Transaction ID</b></td>
+            <td>{latest['transaction_id']}</td>
+            </tr>
 
-<table style="width:100%;font-size:17px;">
+            <tr>
+            <td><b>Merchant</b></td>
+            <td>{latest['merchant_id']}</td>
+            </tr>
 
-<tr>
-<td><b>Transaction ID</b></td>
-<td>{latest['transaction_id']}</td>
-</tr>
+            <tr>
+            <td><b>User</b></td>
+            <td>{latest['user_id']}</td>
+            </tr>
 
-<tr>
-<td><b>Merchant</b></td>
-<td>{latest['merchant_id']}</td>
-</tr>
+            <tr>
+            <td><b>City</b></td>
+            <td>{latest['transaction_city']}</td>
+            </tr>
 
-<tr>
-<td><b>User</b></td>
-<td>{latest['user_id']}</td>
-</tr>
+            <tr>
+            <td><b>Payment Mode</b></td>
+            <td>{latest['payment_mode']}</td>
+            </tr>
 
-<tr>
-<td><b>City</b></td>
-<td>{latest['transaction_city']}</td>
-</tr>
+            <tr>
+            <td><b>Amount</b></td>
+            <td style="color:#22c55e;font-weight:bold;">
+            ₹ {latest['amount']:,.0f}
+            </td>
+            </tr>
 
-<tr>
-<td><b>Payment Mode</b></td>
-<td>{latest['payment_mode']}</td>
-</tr>
+            <tr>
+            <td><b>Fraud Score</b></td>
+            <td style="color:#ef4444;font-weight:bold;">
+            {latest['fraud_score']} / 100
+            </td>
+            </tr>
 
-<tr>
-<td><b>Amount</b></td>
-<td style="color:#22c55e;font-weight:bold;">
-₹ {latest['amount']:,.0f}
-</td>
-</tr>
+            <tr>
+            <td><b>Status</b></td>
+            <td style="color:#ef4444;font-weight:bold;">
+            {latest['fraud_status']}
+            </td>
+            </tr>
 
-<tr>
-<td><b>Fraud Score</b></td>
-<td style="color:#ef4444;font-weight:bold;">
-{latest['fraud_score']} / 100
-</td>
-</tr>
+            <tr>
+            <td><b>Reason</b></td>
+            <td>{latest['fraud_reason']}</td>
+            </tr>
 
-<tr>
-<td><b>Status</b></td>
-<td style="color:#ef4444;font-weight:bold;">
-{latest['fraud_status']}
-</td>
-</tr>
+            <tr>
+            <td><b>Time</b></td>
+            <td>{formatted_time}</td>
+            </tr>
 
-<tr>
-<td><b>Reason</b></td>
-<td>{latest['fraud_reason']}</td>
-</tr>
+            </table>
 
-<tr>
-<td><b>Time</b></td>
-<td>{formatted_time}</td>
-</tr>
-
-</table>
-
-</div>
-""",
-unsafe_allow_html=True)
-
-    # with col2:
-
-    #     st.metric(
-    #         "🚨 High Risk Transactions",
-    #         len(high_risk)
-    #     )
-
-    #     st.metric(
-    #         "💰 Highest Amount",
-    #         f"₹ {high_risk['amount'].max():,.0f}"
-    #     )
-
-    #     st.metric(
-    #         "⭐ Max Fraud Score",
-    #         int(high_risk["fraud_score"].max())
-    #     )
-
-    #     st.metric(
-    #         "🏙 Cities Affected",
-    #         high_risk["transaction_city"].nunique()
-    #     )
+            </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
-
     st.markdown("### 🚨 Active High Risk Transactions")
 
     cols = [

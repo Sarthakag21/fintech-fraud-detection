@@ -12,7 +12,6 @@ payment_modes = ["UPI", "Credit Card", "Debit Card", "Wallet"]
 def home():
     return render_template("home.html")
 
-
 @app.route("/submit")
 def submit_transaction():
 
@@ -27,7 +26,6 @@ def submit_transaction():
     }
 
     save_transaction(txn)
-
     return render_template("result.html", txn=txn)
 
 
