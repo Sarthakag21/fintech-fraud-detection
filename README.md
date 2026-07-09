@@ -256,7 +256,6 @@ fintech-fraud-detection/
 ├── flask-api/
 ├── notebooks/
 ├── screenshots/
-├── sample-data/
 ├── requirements.txt
 ├── README.md
 └── LICENSE
@@ -343,9 +342,6 @@ streamlit run app.py
 **Sarthak Agarwal**
 
 **Data Engineer**
-
-- LinkedIn: https://linkedin.com/in/your-linkedin
-- GitHub: https://github.com/your-github
 
 ---
 
