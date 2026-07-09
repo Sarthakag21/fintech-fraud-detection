@@ -1,0 +1,11 @@
+_pycache_/
+dashboard/components/_pycache_/
+dashboard/services/_pycache_/
+dashboard/sync/_pycache_/
+flask-api/_pycache_/
+
+venv/
+
+flask-api/config.py
+
+dashboard/sync/config.py
