@@ -68,30 +68,38 @@ gold_df = gold_df.withColumn(
 
 # COMMAND ----------
 
+dbutils.fs.rm(
+    "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_gold_v2/commits",
+    True
+),
+dbutils.fs.rm(
+    "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_gold_v2/offsets",
+    True
+)
+
+# COMMAND ----------
+
 gold_query = (
     gold_df.writeStream
-    .format("delta")
     .outputMode("append")
     .option(
         "checkpointLocation",
-        "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/gold"
+        "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/gold_v2"
     )
-    .start("abfss://gold@storagefintechfraud.dfs.core.windows.net/fraud_transactions")
+    .toTable("databricksfintechfraud.default.fraud_transactions")
 )
 
 # COMMAND ----------
 
 gold_stream = (
     spark.readStream
-    .format("delta")
-    .load("abfss://gold@storagefintechfraud.dfs.core.windows.net/fraud_transactions")
+    .table("databricksfintechfraud.default.fraud_transactions")
 )
 
 display(
     gold_stream,
-    checkpointLocation="abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_gold"
+    checkpointLocation="abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_gold_v2"
 )
 
 # COMMAND ----------
 
-spark.streams.active

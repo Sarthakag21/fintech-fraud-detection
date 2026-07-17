@@ -1,12 +1,6 @@
 # Databricks notebook source
-gold_path = "abfss://gold@storagefintechfraud.dfs.core.windows.net/fraud_transactions"
-
-# COMMAND ----------
-
-gold_df = (
-    spark.read
-    .format("delta")
-    .load(gold_path)
+gold_df = spark.read.table(
+    "databricksfintechfraud.default.fraud_transactions"
 )
 
 # COMMAND ----------

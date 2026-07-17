@@ -43,7 +43,3 @@ bronze_query = (
 
 # COMMAND ----------
 
-bronze_query.status
-
-# COMMAND ----------
-

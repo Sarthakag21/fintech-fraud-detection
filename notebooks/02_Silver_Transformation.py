@@ -37,15 +37,21 @@ merchant_df = spark.read.parquet(
 
 # COMMAND ----------
 
-display(user_df)
-display(merchant_df)
-
-# COMMAND ----------
-
 silver_df = (
     clean_df
     .join(user_df, "user_id", "left")
     .join(merchant_df, "merchant_id", "left")
+)
+
+# COMMAND ----------
+
+dbutils.fs.rm(
+    "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_silver/commits",
+    True
+),
+dbutils.fs.rm(
+    "abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_silver/offsets",
+    True
 )
 
 # COMMAND ----------
@@ -70,10 +76,6 @@ display(
     silver_stream,
     checkpointLocation="abfss://landing@storagefintechfraud.dfs.core.windows.net/checkpoints/display_silver"
 )
-
-# COMMAND ----------
-
-silver_query.status
 
 # COMMAND ----------
 
