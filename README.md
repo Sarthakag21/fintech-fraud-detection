@@ -194,6 +194,14 @@ Gold data is stored as a **Unity Catalog Managed Delta Table**.
 
 ---
 
+## CI/CD Extension
+
+Deployment automation for this project is available here:
+
+➡️ **[fintech-fraud-detection-ci-cd](https://github.com/Sarthakag21/fintech-fraud-detection-ci-cd)**
+
+---
+
 # 🚨 Fraud Detection Logic
 
 Fraud score is calculated using business rules.
